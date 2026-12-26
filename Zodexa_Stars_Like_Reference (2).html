@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zodexa - The Cosmic Journal</title>
+
+    <meta name="description" content="Discover your Western and Vedic Sun Signs, zodiac personality, behaviour, strengths, improvements, birthstones and ruling planets.">
+
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Cosmic Journal">
+    <meta property="og:title" content="Zodexa">
+    <meta property="og:description" content="Discover your zodiac signs and personality.">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 20% 20%, #392064, transparent 35%),
+                radial-gradient(circle at 80% 30%, #153d7a, transparent 35%),
+                #050510;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 18% 35%, rgba(112, 55, 170, .16), transparent 42%),
+                radial-gradient(ellipse at 78% 55%, rgba(28, 85, 160, .13), transparent 44%);
+        }
+
+        .star {
+            position: absolute;
+            display: block;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 4px 1px rgba(255,255,255,.55);
+            animation: twinkle var(--twinkle-time, 3s) ease-in-out infinite alternate;
+            will-change: opacity, transform;
+        }
+
+        @keyframes twinkle {
+            from { opacity: var(--dim-opacity, .35); transform: scale(.75); }
+            to { opacity: 1; transform: scale(1.45); }
+        }
+
+        .planet-stage {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .planet {
+            position: absolute;
+            width: clamp(70px, 11vw, 135px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            opacity: 0;
+            background: var(--planet);
+            box-shadow: 0 0 30px var(--glow),
+                inset -18px -12px 25px rgba(0,0,0,.5);
+            animation: planetTravel 40s linear infinite;
+            animation-delay: var(--delay);
+        }
+
+        .mercury {
+            --delay: 0s;
+            --planet: radial-gradient(circle at 30% 30%, #eee, #888 55%, #333);
+            --glow: rgba(200,200,200,.6);
+        }
+
+        .venus {
+            --delay: 5s;
+            --planet: radial-gradient(circle at 30% 30%, #fff0b0, #d6a052 50%, #754326);
+            --glow: rgba(255,190,100,.6);
+        }
+
+        .earth {
+            --delay: 10s;
+            --planet: radial-gradient(circle at 30% 30%, #a7f3d0, #2387db 45%, #10204d);
+            --glow: rgba(60,150,255,.7);
+        }
+
+        .mars {
+            --delay: 15s;
+            --planet: radial-gradient(circle at 30% 30%, #ffc0a0, #d44b32 50%, #651b18);
+            --glow: rgba(255,90,60,.6);
+        }
+
+        .jupiter {
+            --delay: 20s;
+            --planet: repeating-linear-gradient(0deg, #b9784e 0px, #f2d0a0 10px, #a95e3b 18px, #e7bd86 26px);
+            --glow: rgba(235,160,100,.6);
+        }
+
+        .saturn {
+            --delay: 25s;
+            --planet: radial-gradient(circle at 30% 30%, #ffe9a6, #c69a54 55%, #65482d);
+            --glow: rgba(255,210,120,.6);
+        }
+
+        .saturn::after {
+            content: "";
+            position: absolute;
+            width: 155%;
+            height: 35%;
+            top: 33%;
+            left: -28%;
+            border: 6px solid rgba(245,215,160,.8);
+            border-radius: 50%;
+            transform: rotate(-20deg);
+        }
+
+        .uranus {
+            --delay: 30s;
+            --planet: radial-gradient(circle at 30% 30%, #d6ffff, #68d4dc 50%, #226b91);
+            --glow: rgba(90,230,240,.6);
+        }
+
+        .neptune {
+            --delay: 35s;
+            --planet: radial-gradient(circle at 30% 30%, #a5baff, #3559e8 50%, #111b69);
+            --glow: rgba(80,100,255,.7);
+        }
+
+        @keyframes planetTravel {
+            0% {
+                left: -15%;
+                top: 8%;
+                opacity: 0;
+                transform: scale(.6) rotate(0deg);
+            }
+            10% { opacity: .55; }
+            30% {
+                left: 25%;
+                top: 72%;
+                opacity: .5;
+                transform: scale(1) rotate(100deg);
+            }
+            55% {
+                left: 60%;
+                top: 12%;
+                opacity: .5;
+                transform: scale(.85) rotate(220deg);
+            }
+            80% {
+                left: 88%;
+                top: 65%;
+                opacity: .45;
+                transform: scale(1.1) rotate(300deg);
+            }
+            92% { opacity: 0; }
+            100% {
+                left: 110%;
+                top: 30%;
+                opacity: 0;
+                transform: scale(.6) rotate(360deg);
+            }
+        }
+
+        .shooting-star {
+            position: fixed;
+            width: 120px;
+            height: 2px;
+            top: 10%;
+            left: -150px;
+            background: linear-gradient(90deg, transparent, white);
+            transform: rotate(-35deg);
+            animation: shooting 8s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes shooting {
+            0% { left: -150px; top: 10%; opacity: 0; }
+            10% { opacity: 1; }
+            50% { left: 110%; top: 60%; opacity: 0; }
+            100% { left: 110%; opacity: 0; }
+        }
+
+        header, main, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            padding: 30px 15px;
+            background: rgba(0,0,0,.38);
+            backdrop-filter: blur(4px);
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 45px;
+            text-shadow: 0 0 18px #8b5cf6;
+        }
+
+        header p {
+            color: #d5d2ef;
+            font-size: 18px;
+        }
+
+        .box {
+            width: 850px;
+            max-width: 94%;
+            margin: 65px auto;
+            padding: 45px;
+            background: rgba(15,15,32,.76);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 30px;
+            box-shadow: 0 0 45px rgba(110,70,255,.3);
+        }
+
+        .box h2 {
+            font-size: 34px;
+        }
+
+        .box > p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 12px;
+            border: 1px solid #555070;
+            background: #111126;
+            color: white;
+            font-size: 18px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #9b5cff;
+            box-shadow: 0 0 15px #7c3aed;
+        }
+
+        input::placeholder {
+            color: #aaaad0;
+        }
+
+        button {
+            padding: 17px 32px;
+            border: none;
+            border-radius: 35px;
+            cursor: pointer;
+            color: white;
+            font-size: 18px;
+            background: linear-gradient(90deg, #6d28d9, #2563eb);
+            box-shadow: 0 0 22px rgba(100,80,255,.4);
+            transition: .3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 32px rgba(120,90,255,.7);
+        }
+
+        #result {
+            margin-top: 35px;
+        }
+
+        .sign-container {
+            display: flex;
+            gap: 22px;
+            justify-content: center;
+            align-items: stretch;
+            margin-top: 30px;
+        }
+
+        .sign-card {
+            flex: 1;
+            min-width: 0;
+            min-height: 280px;
+            padding: 30px 15px;
+            border-radius: 23px;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.2);
+            box-shadow: 0 0 25px rgba(100,70,255,.2);
+            transition: .3s;
+        }
+
+        .sign-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 0 35px rgba(130,90,255,.45);
+        }
+
+        .western-card {
+            border-top: 4px solid #9b5cff;
+        }
+
+        .vedic-card {
+            border-top: 4px solid #ffb300;
+        }
+
+        .sign-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #c4b5fd;
+            line-height: 1.4;
+        }
+
+        .vedic-card .sign-title {
+            color: #ffd34e;
+        }
+
+        .sign-symbol {
+            font-size: 105px;
+            margin: 18px 0;
+            animation: floating 3s ease-in-out infinite;
+            text-shadow: 0 0 25px #a78bfa;
+        }
+
+        .vedic-card .sign-symbol {
+            text-shadow: 0 0 25px #f59e0b;
+        }
+
+        .sign-name {
+            font-size: 28px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        @keyframes floating {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .info {
+            margin-top: 30px;
+            padding: 25px;
+            text-align: left;
+            line-height: 2;
+            font-size: 19px;
+            background: rgba(0,0,0,.4);
+            border-radius: 20px;
+        }
+
+        .info b {
+            color: #c4b5fd;
+        }
+
+        .info-columns {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 18px;
+        }
+
+        .info-column {
+            min-width: 0;
+            padding: 16px;
+            border-radius: 14px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.12);
+        }
+
+        .info-line {
+            margin-bottom: 12px;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .prediction-card {
+            margin-top: 22px;
+            padding: 24px;
+            text-align: left;
+            line-height: 1.8;
+            border: 1px solid rgba(167,139,250,.45);
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(91,33,182,.25), rgba(37,99,235,.16));
+            box-shadow: 0 0 24px rgba(124,58,237,.16);
+        }
+
+        .prediction-card h2 {
+            margin: 0 0 12px;
+            text-align: center;
+            color: #ddd6fe;
+            font-size: 27px;
+        }
+
+        .prediction-card p {
+            margin: 10px 0;
+        }
+
+        .prediction-card b {
+            color: #c4b5fd;
+        }
+
+        @media (max-width:600px) {
+            .prediction-card { padding: 18px; }
+            .prediction-card h2 { font-size: 22px; }
+        }
+
+        .birthstone-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            margin: 8px auto 0;
+            text-align: center;
+        }
+
+        .birthstone-name {
+            display: block;
+            width: 100%;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .info-birthstone-photo {
+            display: block;
+            width: 150px;
+            max-width: 100%;
+            height: 105px;
+            object-fit: cover;
+            object-position: center;
+            margin: 0 auto 4px;
+            border-radius: 7px;
+            border: 1px solid rgba(255,255,255,.5);
+            box-shadow: 0 0 10px rgba(167,139,250,.35);
+        }
+
+        .ruling-planets-section {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .ruling-planet-card {
+            min-width: 0;
+            padding: 18px 12px;
+            border: 1px solid rgba(255,255,255,.16);
+            border-radius: 14px;
+            background: rgba(255,255,255,.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .ruling-planet-card b {
+            color: #e0d4ff;
+        }
+
+        .ruling-planet-name {
+            display: block;
+            font-size: 21px;
+            font-weight: bold;
+            color: #f0e7ff;
+        }
+
+        .ruling-planet-photo {
+            display: block;
+            width: 150px;
+            max-width: 100%;
+            height: 110px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,.35);
+            box-shadow: 0 0 12px rgba(167,139,250,.25);
+        }
+
+        footer {
+            margin-top: 70px;
+            padding: 25px;
+            color: #aaa;
+            background: rgba(0,0,0,.4);
+        }
+
+        @media (max-width:600px) {
+            header h1 { font-size: 34px; }
+            header p { font-size: 15px; }
+
+            .box {
+                padding: 28px 18px;
+                margin: 40px auto;
+            }
+
+            .box h2 { font-size: 27px; }
+            .box > p { font-size: 16px; }
+
+            .sign-container { gap: 12px; }
+
+            .sign-card {
+                min-height: 215px;
+                padding: 20px 8px;
+            }
+
+            .sign-title { font-size: 13px; }
+            .sign-symbol { font-size: 62px; }
+            .sign-name { font-size: 19px; }
+
+            .info {
+                font-size: 16px;
+                padding: 18px;
+            }
+
+            .ruling-planets-section { gap: 8px; }
+
+            .ruling-planet-photo {
+                width: 125px;
+                height: 95px;
+            }
+
+            .info-columns {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .info-birthstone-photo {
+                width: 135px;
+                height: 95px;
+            }
+
+            .planet { width: 65px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .star, .planet, .shooting-star, .sign-symbol {
+                animation: none;
+            }
+
+            .planet { opacity: .2; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+    <div class="shooting-star"></div>
+
+    <div class="planet-stage" aria-hidden="true">
+        <div class="planet mercury"></div>
+        <div class="planet venus"></div>
+        <div class="planet earth"></div>
+        <div class="planet mars"></div>
+        <div class="planet jupiter"></div>
+        <div class="planet saturn"></div>
+        <div class="planet uranus"></div>
+        <div class="planet neptune"></div>
+    </div>
+
+    <header>
+        <h1>♈ Zodexa - The Cosmic Journal ♓</h1>
+        <p>✨ Discover Your Western and Vedic Sun Sign ✨</p>
+    </header>
+
+    <main class="box">
+        <h2>🔮 Zodiac Sign Finder</h2>
+        <p>Enter your birthday to discover your zodiac signs.</p>
+
+        <input
+            type="text"
+            id="birthDate"
+            placeholder="Enter date and month (e.g. 5 October)"
+            autocomplete="off"
+            aria-label="Birth date and month"
+        >
+
+        <button type="button" onclick="findZodiac()">
+            ✨ Find My Zodiac
+        </button>
+
+        <div id="result" aria-live="polite"></div>
+    </main>
+
+    <footer>
+        <p>🌌 Zodexa - Zodiac Sign Finder</p>
+        <p>© 2026 Zodexa</p>
+    </footer>
+
+    <script>
+        /* CREATE STARS */
+
+        const stars = document.getElementById("stars");
+
+        // Dense, tiny stars like the reference cosmic background.
+        for (let i = 0; i < 300; i++) {
+            const star = document.createElement("span");
+            const size = Math.random() * 2 + 1;
+            star.className = "star";
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+            star.style.setProperty("--dim-opacity", (Math.random() * .35 + .2).toFixed(2));
+            star.style.setProperty("--twinkle-time", (Math.random() * 3 + 1.5).toFixed(2) + "s");
+            star.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+            stars.appendChild(star);
+        }
+
+        /* BIRTHSTONE IMAGE URLS - UNCHANGED */
+
+        function getStoneImage(stone) {
+            const images = {
+                Diamond: "https://ion.bluenile.com/sgmdirect/photoID/41008819/Diamond/25569190/Diamond-round-2-Carat_0_first_.jpg",
+                Aquamarine: "https://commons.wikimedia.org/wiki/Special:FilePath/Fancy_cut_aquamarine_1.jpg",
+                Emerald: "https://commons.wikimedia.org/wiki/Special:FilePath/Cut_Emerald.jpg",
+                Pearl: "https://commons.wikimedia.org/wiki/Special:FilePath/Pearl.JPG",
+                Ruby: "https://commons.wikimedia.org/wiki/Special:FilePath/Ruby%20gem.JPG",
+                Peridot: "https://commons.wikimedia.org/wiki/Special:FilePath/Peridot%20with%20ludwigite%20inclusion%20-%20faceted%20gemstone%20peridot%20from%20Pakistan.jpg",
+                Sapphire: "https://commons.wikimedia.org/wiki/Special:FilePath/Blue%20sapphire.jpg",
+                "Blue Sapphire": "https://commons.wikimedia.org/wiki/Special:FilePath/Four%20man-made%20faceted%20blue%20sapphires%201.jpg",
+                "Yellow Sapphire": "https://commons.wikimedia.org/wiki/Special:FilePath/Yellow%20sapphire%20oval%20gemstone.JPG",
+                "Red Coral": "https://commons.wikimedia.org/wiki/Special:FilePath/Red%20coral%20gemstone.jpg",
+                Opal: "https://commons.wikimedia.org/wiki/Special:FilePath/Opal.jpg",
+                Topaz: "https://commons.wikimedia.org/wiki/Special:FilePath/Topazgem.JPG",
+                Turquoise: "https://commons.wikimedia.org/wiki/Special:FilePath/Turquoise%20%282932194265%29.jpg",
+                Garnet: "https://commons.wikimedia.org/wiki/Special:FilePath/Garnet%20cut.JPG",
+                Amethyst: "https://commons.wikimedia.org/wiki/Special:FilePath/Amethyst%20Gems.jpg"
+            };
+
+            return images[stone] || images.Opal;
+        }
+
+        /* PLANET IMAGE URLS - UNCHANGED */
+
+        function getPlanetImage(planet) {
+            const images = {
+                Sun: "https://commons.wikimedia.org/wiki/Special:FilePath/Sun_in_H-alpha.jpg",
+                Moon: "https://commons.wikimedia.org/wiki/Special:FilePath/FullMoon2010.jpg",
+                Mars: "https://commons.wikimedia.org/wiki/Special:FilePath/OSIRIS_Mars_true_color.jpg",
+                Mercury: "https://commons.wikimedia.org/wiki/Special:FilePath/Mercury_in_true_color.jpg",
+                Venus: "https://commons.wikimedia.org/wiki/Special:FilePath/Venus_globe.jpg",
+                Jupiter: "https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter.jpg",
+                Saturn: "https://commons.wikimedia.org/wiki/Special:FilePath/Saturn_during_Equinox.jpg"
+            };
+
+            return images[planet] || "";
+        }
+
+        /* FIND ZODIAC */
+
+        function findZodiac() {
+            const dateText = document.getElementById("birthDate").value.trim();
+            const result = document.getElementById("result");
+
+            if (!dateText) {
+                result.innerHTML = "<p style='color:#ff8888'>⚠️ Please enter your date and month.</p>";
+                return;
+            }
+
+            let parts = dateText.match(/^(\d{1,2})[\s/-]+([a-zA-Z]+|\d{1,2})$/);
+
+            if (!parts) {
+                parts = dateText.match(/^([a-zA-Z]+)[\s/-]+(\d{1,2})$/);
+
+                if (parts) {
+                    parts = [parts[0], parts[2], parts[1]];
+                }
+            }
+
+            if (!parts) {
+                result.innerHTML = "<p style='color:#ff8888'>⚠️ Enter like 5 October or 5/10.</p>";
+                return;
+            }
+
+            const day = Number(parts[1]);
+            const monthText = parts[2].toLowerCase();
+
+            const monthNames = [
+                "january", "february", "march", "april",
+                "may", "june", "july", "august",
+                "september", "october", "november", "december"
+            ];
+
+            let month = Number(monthText);
+
+            if (Number.isNaN(month)) {
+                month = monthNames.indexOf(monthText) + 1;
+
+                if (month === 0) {
+                    month = monthNames.findIndex(name =>
+                        name.startsWith(monthText)
+                    ) + 1;
+                }
+            }
+
+            const daysInMonth = [
+                31, 29, 31, 30, 31, 30,
+                31, 31, 30, 31, 30, 31
+            ];
+
+            if (
+                !Number.isInteger(day) ||
+                day < 1 ||
+                day > 31 ||
+                !Number.isInteger(month) ||
+                month < 1 ||
+                month > 12 ||
+                day > daysInMonth[month - 1]
+            ) {
+                result.innerHTML = "<p style='color:#ff8888'>⚠️ Please enter a valid date and month.</p>";
+                return;
+            }
+
+            /* WESTERN SUN SIGN */
+
+            let sign, symbol, element, birthstone;
+
+            if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) {
+                sign = "Aries(Mesh)";
+                symbol = "♈";
+                element = "Fire";
+                birthstone = "Diamond";
+
+            } else if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) {
+                sign = "Taurus(Vrishabh)";
+                symbol = "♉";
+                element = "Earth";
+                birthstone = "Emerald";
+
+            } else if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) {
+                sign = "Gemini(Mithun)";
+                symbol = "♊";
+                element = "Air";
+                birthstone = "Pearl";
+
+            } else if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) {
+                sign = "Cancer(Kark)";
+                symbol = "♋";
+                element = "Water";
+                birthstone = "Ruby";
+
+            } else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) {
+                sign = "Leo(Singh)";
+                symbol = "♌";
+                element = "Fire";
+                birthstone = "Peridot";
+
+            } else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) {
+                sign = "Virgo(Kanya)";
+                symbol = "♍";
+                element = "Earth";
+                birthstone = "Sapphire";
+
+            } else if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) {
+                sign = "Libra(Tula)";
+                symbol = "♎";
+                element = "Air";
+                birthstone = "Opal";
+
+            } else if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) {
+                sign = "Scorpio(Vrishchik)";
+                symbol = "♏";
+                element = "Water";
+                birthstone = "Topaz";
+
+            } else if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) {
+                sign = "Sagittarius(Dhanu)";
+                symbol = "♐";
+                element = "Fire";
+                birthstone = "Turquoise";
+
+            } else if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) {
+                sign = "Capricorn(Makar)";
+                symbol = "♑";
+                element = "Earth";
+                birthstone = "Garnet";
+
+            } else if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) {
+                sign = "Aquarius(Kumbh)";
+                symbol = "♒";
+                element = "Air";
+                birthstone = "Amethyst";
+
+            } else {
+                sign = "Pisces(Meen)";
+                symbol = "♓";
+                element = "Water";
+                birthstone = "Aquamarine";
+            }
+
+            /* VEDIC SUN SIGN - APPROXIMATE DATE RANGES */
+
+            let vedicSign, vedicSymbol;
+
+            if ((month === 4 && day >= 14) || (month === 5 && day <= 14)) {
+                vedicSign = "Mesha (Aries)";
+                vedicSymbol = "♈";
+
+            } else if ((month === 5 && day >= 15) || (month === 6 && day <= 14)) {
+                vedicSign = "Vrishabha (Taurus)";
+                vedicSymbol = "♉";
+
+            } else if ((month === 6 && day >= 15) || (month === 7 && day <= 15)) {
+                vedicSign = "Mithuna (Gemini)";
+                vedicSymbol = "♊";
+
+            } else if ((month === 7 && day >= 16) || (month === 8 && day <= 15)) {
+                vedicSign = "Karka (Cancer)";
+                vedicSymbol = "♋";
+
+            } else if ((month === 8 && day >= 16) || (month === 9 && day <= 15)) {
+                vedicSign = "Simha (Leo)";
+                vedicSymbol = "♌";
+
+            } else if ((month === 9 && day >= 16) || (month === 10 && day <= 15)) {
+                vedicSign = "Kanya (Virgo)";
+                vedicSymbol = "♍";
+
+            } else if ((month === 10 && day >= 16) || (month === 11 && day <= 14)) {
+                vedicSign = "Tula (Libra)";
+                vedicSymbol = "♎";
+
+            } else if ((month === 11 && day >= 15) || (month === 12 && day <= 14)) {
+                vedicSign = "Vrishchika (Scorpio)";
+                vedicSymbol = "♏";
+
+            } else if ((month === 12 && day >= 15) || (month === 1 && day <= 13)) {
+                vedicSign = "Dhanu (Sagittarius)";
+                vedicSymbol = "♐";
+
+            } else if ((month === 1 && day >= 14) || (month === 2 && day <= 12)) {
+                vedicSign = "Makara (Capricorn)";
+                vedicSymbol = "♑";
+
+            } else if ((month === 2 && day >= 13) || (month === 3 && day <= 14)) {
+                vedicSign = "Kumbha (Aquarius)";
+                vedicSymbol = "♒";
+
+            } else {
+                vedicSign = "Meena (Pisces)";
+                vedicSymbol = "♓";
+            }
+
+            /* VEDIC ELEMENT AND BIRTHSTONE */
+
+            const vedicDetails = {
+                "Mesha (Aries)": ["Fire", "Red Coral"],
+                "Vrishabha (Taurus)": ["Earth", "Diamond"],
+                "Mithuna (Gemini)": ["Air", "Emerald"],
+                "Karka (Cancer)": ["Water", "Pearl"],
+                "Simha (Leo)": ["Fire", "Ruby"],
+                "Kanya (Virgo)": ["Earth", "Emerald"],
+                "Tula (Libra)": ["Air", "Diamond"],
+                "Vrishchika (Scorpio)": ["Water", "Red Coral"],
+                "Dhanu (Sagittarius)": ["Fire", "Yellow Sapphire"],
+                "Makara (Capricorn)": ["Earth", "Blue Sapphire"],
+                "Kumbha (Aquarius)": ["Air", "Blue Sapphire"],
+                "Meena (Pisces)": ["Water", "Yellow Sapphire"]
+            };
+
+            const [vedicElement, vedicBirthstone] = vedicDetails[vedicSign];
+
+            /* RULING PLANETS */
+
+            const rulingPlanets = {
+                Aries: "Mars",
+                Taurus: "Venus",
+                Gemini: "Mercury",
+                Cancer: "Moon",
+                Leo: "Sun",
+                Virgo: "Mercury",
+                Libra: "Venus",
+                Scorpio: "Mars",
+                Sagittarius: "Jupiter",
+                Capricorn: "Saturn",
+                Aquarius: "Saturn",
+                Pisces: "Jupiter"
+            };
+
+            const westernRashi = sign.split("(")[0].trim();
+            const westernRulingPlanet = rulingPlanets[westernRashi];
+
+            const vedicRashi = vedicSign.match(/\(([^)]+)\)/)?.[1];
+            const vedicRulingPlanet = rulingPlanets[vedicRashi];
+
+            /* PERSONALITY DETAILS */
+
+            const zodiacTraits = {
+                Aries: {
+                    personality: "You are Energetic, Competitive and Straightforward",
+                    behaviour: " You are Bold, Confident and Ambitious",
+                    strengths: "You are Courageous, Determined and Honest",
+                    improvements: "You prefer quick results, makes quick decision and some quick to react"
+                },
+
+                Taurus: {
+                    personality: " You are Patient, Practical and Reliable",
+                    behaviour: "You are Calm, Hardworking and Loyal",
+                    strengths: " You are Responsible, Dedicated and Generous",
+                    improvements: "You are Strong-willed, values close connection and sometimes less motivated"
+                },
+
+                Gemini: {
+                    personality: "You are Curious, Intelligent and Adaptable",
+                    behaviour: "You are Talkative, Social and Playful",
+                    strengths: "You are Creative, Quick learner and Versatile",
+                    improvements: "You are always seeks new experiences, takes time to mmake decision, sometimes unpridictable"
+                },
+
+                Cancer: {
+                    personality: "You are Emotional, Caring and Sensitive",
+                    behaviour: "You are Protective, Helpful and Understanding",
+                    strengths: "You are Loyal, Compassionate and Imaginative",
+                    improvements: "You are sometimes fluctuating in mood, Overthinking, Insecure"
+                },
+
+                Leo: {
+                    personality: "You are Bold, Confident, Ambitious",
+                    behaviour: "You are Friendly, Generous, Leadership-oriented",
+                    strengths: "You are Creative, Courageous, Determined",
+                    improvements: "You are Proud, Arrogant, Attention-seeking"
+                },
+
+                Virgo: {
+                    personality: "You are Practical, Analytical, Intelligent",
+                    behaviour: "You are Organised, Careful, Helpful",
+                    strengths: "You are Hardworking, Reliable, Observant",
+                    improvements: "You are Overcritical, Perfectionist, Worried"
+                },
+
+                Libra: {
+                    personality: "You are Charming, Peaceful, Diplomatic",
+                    behaviour: "You are Friendly, Cooperative, Fair",
+                    strengths: "You are Kind, Balanced, Understanding",
+                    improvements: "You are Indecisive, People-pleasing, Avoids conflicts"
+                },
+
+                Scorpio: {
+                    personality: "You are Passionate, Determined, Mysterious",
+                    behaviour: "You are Focused, Private, Protective",
+                    strengths: "You are Brave, Loyal, Resourceful",
+                    improvements: "You are Jealous, Secretive, Stubborn"
+                },
+
+                Sagittarius: {
+                    personality: "You are Adventurous, Optimistic, Independent",
+                    behaviour: "You are Friendly, Curious, Freedom-loving",
+                    strengths: "You are Honest, Enthusiastic, Open-minded",
+                    improvements: "You are Impatient, Careless, Overconfident"
+                },
+
+                Capricorn: {
+                    personality: "You are Disciplined, Practical, Ambitious",
+                    behaviour: "You are Responsible, Serious, Hardworking",
+                    strengths: "You are Patient, Determined, Reliable",
+                    improvements: "You are Pessimistic, Stubborn, Work-focused"
+                },
+
+                Aquarius: {
+                    personality: "You are Independent, Original, Intelligent",
+                    behaviour: "You are Friendly, Unconventional, Helpful",
+                    strengths: "You are Innovative, Open-minded, Humanitarian",
+                    improvements: "You are Detached, Unpredictable, Stubborn"
+                },
+
+                Pisces: {
+                    personality: "You are Imaginative, Compassionate, Gentle",
+                    behaviour: "You are Kind, Emotional and Helpful",
+                    strengths: "You are Creative, Caring, Intuitive",
+                    improvements: "You are Over-sensitive, Escapist, Indecisive"
+                }
+            };
+
+            const traits = zodiacTraits[westernRashi];
+
+            /* 2027 YEARLY PREDICTIONS - FOR ENTERTAINMENT AND SELF-REFLECTION */
+
+            const predictions2027 = {
+                Aries: {
+                    overview: "2027 can be a year to channel your energy into clear goals and steady progress.",
+                    studies: "A regular study routine and patience with difficult topics may help you make progress.",
+                    relationships: "Listening before reacting can make friendships and family conversations smoother.",
+                    growth: "Practise thinking through important choices instead of rushing."
+                },
+
+                Taurus: {
+                    overview: "2027 can encourage you to build confidence through consistency and practical choices.",
+                    studies: "Small daily efforts and revision may be more useful than last-minute preparation.",
+                    relationships: "Being open to new ideas while staying considerate can strengthen connections.",
+                    growth: "Try a new skill while keeping a balanced routine."
+                },
+
+                Gemini: {
+                    overview: "2027 can be a good theme-year for curiosity, communication and learning new things.",
+                    studies: "Breaking big tasks into short sessions may help you stay focused.",
+                    relationships: "Clear communication can prevent misunderstandings with friends.",
+                    growth: "Choose a few priorities so that too many interests do not distract you."
+                },
+
+                Cancer: {
+                    overview: "2027 can invite you to balance caring for others with looking after your own goals.",
+                    studies: "A calm study space and a realistic timetable may support your learning.",
+                    relationships: "Sharing your thoughts respectfully can help others understand you better.",
+                    growth: "Build confidence by recognising the progress you make, even when it is gradual."
+                },
+
+                Leo: {
+                    overview: "2027 can be a year to express your creativity and practise responsible leadership.",
+                    studies: "Participating in projects or group activities may help you use your ideas.",
+                    relationships: "Encouraging others and sharing credit can make teamwork stronger.",
+                    growth: "Let confidence go together with patience and humility."
+                },
+
+                Virgo: {
+                    overview: "2027 can focus on organisation, useful habits and learning from experience.",
+                    studies: "A simple weekly plan and regular revision may help you manage your workload.",
+                    relationships: "Try to be understanding when people do things differently from you.",
+                    growth: "Aim for progress rather than expecting everything to be perfect."
+                },
+
+                Libra: {
+                    overview: "2027 can encourage cooperation, balanced decisions and creative expression.",
+                    studies: "Studying with a partner or discussing ideas may make some topics easier to understand.",
+                    relationships: "Honest, kind communication can help you maintain healthy friendships.",
+                    growth: "Practise making decisions after considering the important facts."
+                },
+
+                Scorpio: {
+                    overview: "2027 can be a time to develop determination and use your focus constructively.",
+                    studies: "Working steadily on one challenging topic at a time may bring a sense of achievement.",
+                    relationships: "Trust grows through openness, respect and giving others space.",
+                    growth: "Stay flexible when a plan needs to change."
+                },
+
+                Sagittarius: {
+                    overview: "2027 can bring a theme of exploration, curiosity and broadening your skills.",
+                    studies: "Learning through books, projects and asking questions may keep you motivated.",
+                    relationships: "Being thoughtful with your words can help your enthusiasm come across positively.",
+                    growth: "Balance new experiences with responsibilities you have already taken on."
+                },
+
+                Capricorn: {
+                    overview: "2027 can highlight patience, responsibility and building strong foundations.",
+                    studies: "Setting realistic milestones may help you work towards longer-term academic goals.",
+                    relationships: "Make time for friends and family alongside your responsibilities.",
+                    growth: "Remember to take breaks and appreciate each step forward."
+                },
+
+                Aquarius: {
+                    overview: "2027 can be a year to explore original ideas and contribute positively to a group.",
+                    studies: "Creative projects and collaborative learning may help you explore your interests.",
+                    relationships: "Respecting different viewpoints can make discussions more meaningful.",
+                    growth: "Turn interesting ideas into achievable plans, one step at a time."
+                },
+
+                Pisces: {
+                    overview: "2027 can encourage imagination, empathy and turning ideas into practical steps.",
+                    studies: "Using diagrams, stories or creative notes may make learning more engaging.",
+                    relationships: "Kindness combined with clear boundaries can support healthy connections.",
+                    growth: "Give your goals a simple structure so your ideas can develop."
+                }
+            };
+
+            const prediction = predictions2027[westernRashi];
+
+            /* DISPLAY RESULTS */
+
+            result.innerHTML = `
+                <div class="sign-container">
+
+                    <div class="sign-card western-card">
+                        <div class="sign-title">🌞 WESTERN SUN SIGN</div>
+                        <div class="sign-symbol">${symbol}</div>
+                        <div class="sign-name">${sign}</div>
+                    </div>
+
+                    <div class="sign-card vedic-card">
+                        <div class="sign-title">🕉️ VEDIC SUN SIGN</div>
+                        <div class="sign-symbol">${vedicSymbol}</div>
+                        <div class="sign-name">${vedicSign}</div>
+                    </div>
+
+                </div>
+
+                <div class="info">
+
+                    <div class="info-columns">
+
+                        <div class="info-column western-card">
+                            <div class="info-line">
+                                <b>🌍 Western Element:</b><br>
+                                ${element}
+                            </div>
+
+                            <div class="info-line">
+                                <b>💎 Western Birthstone:</b><br>
+
+                                <div class="birthstone-display">
+                                    <span class="birthstone-name">${birthstone}</span>
+
+                                    <img
+                                        class="info-birthstone-photo"
+                                        src="${getStoneImage(birthstone)}"
+                                        alt="${birthstone} birthstone photo"
+                                        loading="lazy"
+                                        onerror="this.onerror=null;this.style.display='none';"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-column vedic-card">
+                            <div class="info-line">
+                                <b>🪔 Vedic Element:</b><br>
+                                ${vedicElement}
+                            </div>
+
+                            <div class="info-line">
+                                <b>💎 Vedic Birthstone:</b><br>
+
+                                <div class="birthstone-display">
+                                    <span class="birthstone-name">${vedicBirthstone}</span>
+
+                                    <img
+                                        class="info-birthstone-photo"
+                                        src="${getStoneImage(vedicBirthstone)}"
+                                        alt="${vedicBirthstone} birthstone photo"
+                                        loading="lazy"
+                                        onerror="this.onerror=null;this.style.display='none';"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="ruling-planets-section">
+
+                        <div class="ruling-planet-card western-card">
+                            <b>🪐 Western Ruling Planet</b>
+
+                            <span class="ruling-planet-name">
+                                ${westernRulingPlanet}
+                            </span>
+
+                            <img
+                                class="ruling-planet-photo"
+                                src="${getPlanetImage(westernRulingPlanet)}"
+                                alt="${westernRulingPlanet} photo"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.alt='Planet photo unavailable';"
+                            >
+                        </div>
+
+                        <div class="ruling-planet-card vedic-card">
+                            <b>🪐 Vedic Ruling Planet</b>
+
+                            <span class="ruling-planet-name">
+                                ${vedicRulingPlanet}
+                            </span>
+
+                            <img
+                                class="ruling-planet-photo"
+                                src="${getPlanetImage(vedicRulingPlanet)}"
+                                alt="${vedicRulingPlanet} photo"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.alt='Planet photo unavailable';"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="info" style="margin-top:20px;">
+
+                        <h2 style="text-align:center;">
+                            ✨ Zodiac Personality Details
+                        </h2>
+
+                        <div class="info-line">
+                            <b>🌟 Personality:</b><br>
+                            ${traits.personality}
+                        </div>
+
+                        <div class="info-line">
+                            <b>😊 Behaviour:</b><br>
+                            ${traits.behaviour}
+                        </div>
+
+                        <div class="info-line">
+                            <b>💪 Strengths:</b><br>
+                            ${traits.strengths}
+                        </div>
+
+                        <div class="info-line">
+                            <b>⚠️ Areas to Improve:</b><br>
+                            ${traits.improvements}
+                        </div>
+
+                    </div>
+
+                    <div class="prediction-card">
+                        <h2>🔮 Your 2027 Zodiac Predictions</h2>
+                        <p><b>✨ Overall Theme:</b> ${prediction.overview}</p>
+                        <p><b>📚 Studies & Learning:</b> ${prediction.studies}</p>
+                        <p><b>🤝 Friends & Relationships:</b> ${prediction.relationships}</p>
+                        <p><b>🌱 Personal Growth:</b> ${prediction.growth}</p>
+                    </div>
+
+                    <p style="font-size:13px;color:#bbb;margin-top:12px;line-height:1.5;">
+                        Note: Vedic sign dates and birthstones are approximate.
+                        A traditional Vedic reading may require a full birth chart.
+                        Zodiac descriptions and 2027 predictions are for entertainment and self-reflection, not guaranteed events.
+                    </p>
+
+                </div>
+            `;
+        }
+
+        /* ENTER KEY SUPPORT */
+
+        document.getElementById("birthDate").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                findZodiac();
+            }
+        });
+    </script>
+
+</body>
+</html>
